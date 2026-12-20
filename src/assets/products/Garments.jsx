@@ -79,6 +79,10 @@ function Defs({ id }) {
         <stop offset="0" stopColor="#000" stopOpacity=".7" />
         <stop offset="1" stopColor="#000" stopOpacity="0" />
       </radialGradient>
+      <filter id={`${id}-wash`} x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035 .05" numOctaves="4" seed="7" />
+        <feColorMatrix values="0 0 0 0 .78  0 0 0 0 .78  0 0 0 0 .78  1.9 0 0 0 -.82" />
+      </filter>
       <filter id={`${id}-soft`} x="-10%" y="-10%" width="120%" height="120%">
         <feDropShadow dx="0" dy="14" stdDeviation="16" floodColor="#000" floodOpacity=".55" />
       </filter>
@@ -118,7 +122,8 @@ const seamProps = (c, dash) => ({
 })
 
 /* ---------- T-SHIRT ---------- */
-function Tee({ c, id, view }) {
+function Tee({ c, id, view, boxy }) {
+  const t = boxy ? 12 : 0
   const front = view === 'front'
   const body =
     'M236 120 L150 148 L52 232 L98 318 L168 284 L168 640 L432 640 L432 284 L502 318 L548 232 L450 148 L364 120 Q300 ' +
@@ -128,7 +133,7 @@ function Tee({ c, id, view }) {
     <g>
       <Piece d={body} fill={c.fill} id={id} edge={c.edge} />
       <path
-        d={`M236 120 Q300 ${front ? 184 : 150} 364 120 L372 130 Q300 ${front ? 212 : 168} 228 130 Z`}
+        d={`M236 120 Q300 ${(front ? 184 : 150) + t} 364 120 L372 ${130 + t / 2} Q300 ${(front ? 212 : 168) + t * 2} 228 ${130 + t / 2} Z`}
         fill={c.rib}
         stroke={c.edge}
         strokeWidth="1"
@@ -138,6 +143,12 @@ function Tee({ c, id, view }) {
       <path d="M66 248 L108 306" {...seamProps(c, true)} />
       <path d="M534 248 L492 306" {...seamProps(c, true)} />
       <path d="M170 618 H430" {...seamProps(c, true)} />
+      {boxy && front && (
+        <g>
+          <rect x="404" y="590" width="16" height="22" rx="2" fill={SILVER} stroke="#8a8a8a" strokeWidth="1" />
+          <path d="M408 598 H416 M408 603 H416" stroke="#242424" strokeWidth="1.2" />
+        </g>
+      )}
       {front ? (
         <Logo x={388} y={206} w={58} size={13} ink={c.ink} />
       ) : (
@@ -156,7 +167,7 @@ const hoodShape = (front) =>
     ? 'M214 140 Q192 40 300 26 Q408 40 386 140 Q300 184 214 140 Z'
     : 'M214 140 Q192 40 300 26 Q408 40 386 140 Q300 116 214 140 Z'
 
-function Hoodie({ c, id, view }) {
+function Hoodie({ c, id, view, washed }) {
   const front = view === 'front'
   const body =
     'M222 134 L150 158 L96 192 L40 560 L112 582 L150 340 L150 650 L450 650 L450 340 L488 582 L560 560 L504 192 L450 158 L378 134 Z'
@@ -164,6 +175,15 @@ function Hoodie({ c, id, view }) {
     <g>
       <Piece d={hoodShape(front)} fill={c.fill} id={id} edge={c.edge} />
       <Piece d={body} fill={c.fill} id={id} edge={c.edge} />
+      {washed && (
+        <>
+          <clipPath id={`${id}-wclip`}>
+            <path d={hoodShape(front)} />
+            <path d={body} />
+          </clipPath>
+          <rect width="600" height="750" filter={`url(#${id}-wash)`} clipPath={`url(#${id}-wclip)`} opacity=".2" />
+        </>
+      )}
       {front ? (
         <>
           <path d="M238 134 Q230 72 300 62 Q370 72 362 134 Q300 170 238 134 Z" fill={c.deep} stroke={c.edge} strokeWidth="1" />
@@ -326,7 +346,76 @@ function Cargo({ c, id, view }) {
   )
 }
 
-const MAP = { tees: Tee, hoodies: Hoodie, zip: ZipHoodie, bottoms: Cargo }
+
+/* ---------- TRACKSUIT (nylon jacket + pants, white piping) ---------- */
+const WHITE = '#FFFFFF'
+function Tracksuit({ c, id, view }) {
+  const front = view === 'front'
+  const jacket =
+    'M228 124 L170 142 L112 174 L62 540 L130 560 L162 320 L162 640 L438 640 L438 320 L470 560 L538 540 L488 174 L430 142 L372 124 Z'
+  const pants = 'M186 100 L414 100 L432 262 L458 704 L324 704 L306 342 L294 342 L276 704 L142 704 L168 262 Z'
+  const pipe = { fill: 'none', stroke: WHITE, strokeWidth: 5, strokeLinecap: 'round' }
+  return (
+    <g>
+      {/* jacket */}
+      <g transform="translate(102 6) scale(.66)">
+        <Piece d={jacket} fill={c.fill} id={id} edge={c.edge} />
+        <path d="M162 622 H438 V640 H162 Z" fill={c.rib} stroke={c.edge} strokeWidth="1" />
+        <path d="M64 516 L132 536 L130 560 L62 540 Z" fill={c.rib} stroke={c.edge} strokeWidth="1" />
+        <path d="M536 516 L468 536 L470 560 L538 540 Z" fill={c.rib} stroke={c.edge} strokeWidth="1" />
+        <path d="M170 142 Q178 240 162 320" {...seamProps(c)} />
+        <path d="M430 142 Q422 240 438 320" {...seamProps(c)} />
+        {/* curved piping */}
+        <path d="M122 190 L78 520" {...pipe} />
+        <path d="M478 190 L522 520" {...pipe} />
+        <path d="M172 214 Q214 340 168 500" {...pipe} />
+        <path d="M428 214 Q386 340 432 500" {...pipe} />
+        {/* stand-up collar */}
+        <path d="M232 92 L368 92 L374 128 Q300 150 226 128 Z" fill={c.rib} stroke={c.edge} strokeWidth="1.2" />
+        <path d="M232 92 Q300 108 368 92" fill="none" stroke={WHITE} strokeWidth="3" />
+        {front ? (
+          <>
+            <Zipper x1="300" y1="140" x2="300" y2="640" />
+            <rect x="293" y="104" width="14" height="22" rx="3" fill={SILVER} />
+            <Logo x={392} y={236} w={50} size={11} ink={WHITE} />
+            {/* toggle hem */}
+            <path d="M196 640 L194 676 M404 640 L406 676" stroke={SILVER} strokeWidth="2.4" strokeLinecap="round" />
+            <rect x="188" y="672" width="12" height="16" rx="3" fill={SILVER} />
+            <rect x="400" y="672" width="12" height="16" rx="3" fill={SILVER} />
+          </>
+        ) : (
+          <>
+            <path d="M300 140 L300 622" {...seamProps(c)} />
+            <Logo x={300} y={300} w={170} size={26} ink={WHITE} />
+          </>
+        )}
+      </g>
+      {/* pants */}
+      <g transform="translate(156 396) scale(.48)">
+        <Piece d={pants} fill={c.fill} id={id} edge={c.edge} />
+        <path d="M186 100 L414 100 L416 132 L184 132 Z" fill={c.rib} stroke={c.edge} strokeWidth="1" />
+        <path d="M176 134 Q172 420 150 686" {...pipe} strokeWidth="8" />
+        <path d="M424 134 Q428 420 450 686" {...pipe} strokeWidth="8" />
+        <path d="M144 680 L276 680 L276 704 L142 704 Z" fill={c.rib} stroke={c.edge} strokeWidth="1.4" />
+        <path d="M324 680 L456 680 L458 704 L324 704 Z" fill={c.rib} stroke={c.edge} strokeWidth="1.4" />
+        {front ? (
+          <>
+            <path d="M300 132 L300 250" {...seamProps(c)} />
+            <path d="M284 130 Q282 190 270 236 M316 130 Q318 190 330 236" fill="none" stroke={WHITE} strokeWidth="5" strokeLinecap="round" />
+            <circle cx="270" cy="240" r="6" fill={SILVER} />
+            <circle cx="330" cy="240" r="6" fill={SILVER} />
+          </>
+        ) : (
+          <path d="M300 132 L300 342" {...seamProps(c)} />
+        )}
+      </g>
+    </g>
+  )
+}
+
+const BoxyTee = (p) => <Tee {...p} boxy />
+const WashedHoodie = (p) => <Hoodie {...p} washed />
+const MAP = { tees: Tee, 'tee-boxy': BoxyTee, hoodies: Hoodie, 'hoodie-washed': WashedHoodie, zip: ZipHoodie, bottoms: Cargo, tracksuit: Tracksuit }
 
 /**
  * Full studio render of a garment. `type` is one of tees | hoodies | zip | bottoms.
@@ -336,6 +425,7 @@ export default function GarmentRender({ type, color = '#242424', view = 'front',
   const uid = useId().replace(/[^a-zA-Z0-9]/g, '')
   const id = `g${uid}`
   const c = ctx(color)
+  if (type === 'hoodie-washed') c.ink = WHITE
   const Comp = MAP[type] || Tee
   return (
     <svg

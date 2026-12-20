@@ -54,7 +54,7 @@ function Hero() {
           <motion.div style={{ x: sx, y: sy }}>
             <div className="animate-float">
               <div className="aspect-[4/5] w-full [mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_78%)]">
-                <ProductImage product={heroProduct} colorName="Futuristic Grey" eager bare />
+                <ProductImage product={heroProduct} colorName={heroProduct.colors[0].name} eager bare />
               </div>
             </div>
           </motion.div>
@@ -82,11 +82,11 @@ function DropFeature() {
             <span className="text-revo-silver">001</span>
           </h2>
           <p className="mt-8 max-w-md leading-relaxed text-white/65">
-            Four pieces. One direction. Technical grey, silver hardware and clean architectural panels — built for people who move differently.
-            The Zip-Up Hoodie in Futuristic Grey leads the collection.
+            Four pieces. One direction. Heavyweight cotton, vintage washes and sharp nylon lines — built for people who move differently.
+            The Tracksuit leads the collection.
           </p>
           <p className="mt-6 text-sm text-white/80">
-            REVO Zip-Up Hoodie · {formatPrice(heroProduct.price)}
+            {heroProduct.name} · {formatPrice(heroProduct.price)}
             <DemoBadge />
           </p>
           <div className="mt-10">
@@ -96,14 +96,14 @@ function DropFeature() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="lg:col-span-7">
-          <Link to={`/product/${heroProduct.slug}`} className="group relative block aspect-[4/5] overflow-hidden sm:aspect-[5/5] lg:aspect-[6/6]" aria-label="View the REVO Zip-Up Hoodie">
+          <Link to={`/product/${heroProduct.slug}`} className="group relative block aspect-[4/5] overflow-hidden sm:aspect-[5/5] lg:aspect-[6/6]" aria-label="View the REVO Tracksuit">
             <div className="h-full w-full transition-transform duration-[1200ms] ease-out group-hover:scale-[1.04]">
-              <ProductImage product={heroProduct} colorName="Futuristic Grey" index={1} />
+              <ProductImage product={heroProduct} colorName={heroProduct.colors[0].name} index={1} />
             </div>
             <div className="absolute inset-0 transition-opacity duration-700 group-hover:opacity-0">
-              <ProductImage product={heroProduct} colorName="Futuristic Grey" index={0} />
+              <ProductImage product={heroProduct} colorName={heroProduct.colors[0].name} index={0} />
             </div>
-            <span className="absolute bottom-5 left-5 text-[10px] uppercase tracking-[0.3em] text-revo-silver">Hero piece — Futuristic Grey</span>
+            <span className="absolute bottom-5 left-5 text-[10px] uppercase tracking-[0.3em] text-revo-silver">Hero piece — The Tracksuit</span>
           </Link>
         </Reveal>
       </div>

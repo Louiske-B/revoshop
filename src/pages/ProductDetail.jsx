@@ -83,7 +83,6 @@ function Detail({ product }) {
     setCartOpen(true)
   }
 
-  const bottoms = product.category === 'bottoms'
   const related = products.filter((p) => p.slug !== product.slug).slice(0, 3)
 
   return (
@@ -174,7 +173,7 @@ function Detail({ product }) {
                       </ul>
                     ),
                   },
-                  { title: 'Size Guide', content: <SizeGuide bottoms={bottoms} /> },
+                  { title: 'Size Guide', content: <SizeGuide bottoms={false} /> },
                 ]}
               />
             </div>

@@ -21,7 +21,7 @@ export default function NewDrops() {
       <section className="container-revo grid items-center gap-12 py-24 md:py-36 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <div className="aspect-[4/5] overflow-hidden">
-            <ProductImage product={heroProduct} colorName="Futuristic Grey" eager />
+            <ProductImage product={heroProduct} colorName={heroProduct.colors[0].name} eager />
           </div>
         </Reveal>
         <Reveal delay={0.1}>
@@ -32,12 +32,12 @@ export default function NewDrops() {
             <DemoBadge />
           </p>
           <p className="mt-8 max-w-lg leading-relaxed text-white/65">
-            Technical grey. Silver hardware. Clean panels. The visual direction of DROP 001 starts here — a zip-up that reads like a prototype and wears like a staple.
+            Black nylon. White piping. Sharp lines. The visual direction of DROP 001 starts here — a matching set that reads like a uniform for people who move differently.
           </p>
           <ul className="mt-8 space-y-2 border-t border-white/10 pt-6 text-xs uppercase tracking-[0.2em] text-revo-silver">
-            <li>— Futuristic Grey colourway</li>
-            <li>— Polished silver zipper and hardware</li>
-            <li>— Panelled technical construction</li>
+            <li>— Curved white piping on black nylon</li>
+            <li>— Stand-up collar, elastic cuffs, toggle hems</li>
+            <li>— Matching drawstring pants</li>
           </ul>
           <div className="mt-10">
             <Button to={`/product/${heroProduct.slug}`}>

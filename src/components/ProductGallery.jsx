@@ -28,7 +28,7 @@ export default function ProductGallery({ product, colorName }) {
   return (
     <div className="min-w-0 md:flex md:items-start md:gap-4">
       {/* thumbnails */}
-      <div className="hidden shrink-0 flex-col gap-3 md:flex" role="tablist" aria-label="Product views">
+      <div className={`${list.length > 1 ? "md:flex" : ""} hidden shrink-0 flex-col gap-3`} role="tablist" aria-label="Product views">
         {list.map((_, i) => (
           <button
             key={i}
@@ -67,7 +67,7 @@ export default function ProductGallery({ product, colorName }) {
             </div>
           ))}
         </div>
-        <div className="mt-4 flex justify-center gap-2">
+        <div className={`mt-4 justify-center gap-2 ${list.length > 1 ? "flex" : "hidden"}`}>
           {list.map((_, i) => (
             <button
               key={i}

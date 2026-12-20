@@ -40,12 +40,12 @@ export default function About() {
         </Reveal>
         <Reveal className="md:col-span-5">
           <p className="text-lg leading-relaxed text-white/70 md:text-2xl md:leading-snug">
-            The first chapter: a Zip-Up Hoodie in Futuristic Grey, an Oversized Hoodie, an Essential Tee and Cargo Pants. Four pieces that set the tone.
+            The first chapter: a Tracksuit in black nylon, a washed Oversized Hoodie, and two heavyweight Tees. Four pieces that set the tone.
           </p>
           <div className="mt-10"><Button to="/new-drops">Discover drop 001 <ArrowRight size={14} /></Button></div>
         </Reveal>
         <Reveal delay={0.1} className="md:col-span-4">
-          <div className="aspect-[4/5] overflow-hidden"><ProductImage product={heroProduct} colorName="Futuristic Grey" /></div>
+          <div className="aspect-[4/5] overflow-hidden"><ProductImage product={heroProduct} colorName={heroProduct.colors[0].name} /></div>
         </Reveal>
       </section>
 

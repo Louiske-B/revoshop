@@ -50,7 +50,7 @@ export function CartProvider({ children }) {
     return {
       items: detailed,
       count: items.reduce((n, i) => n + i.qty, 0),
-      subtotal: detailed.reduce((n, i) => n + i.product.price * i.qty, 0),
+      subtotal: Math.round(detailed.reduce((n, i) => n + i.product.price * i.qty, 0) * 100) / 100,
       addItem,
       setQty,
       removeItem,
