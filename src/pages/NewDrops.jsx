@@ -50,7 +50,7 @@ export default function NewDrops() {
       <section className="container-revo pb-32">
         <Reveal className="mb-12">
           <p className="eyebrow mb-4">Full drop</p>
-          <h2 className="font-display-tight text-3xl font-light uppercase md:text-5xl">Four pieces</h2>
+          <h2 className="font-display-tight text-3xl font-light uppercase md:text-5xl">Seven pieces</h2>
         </Reveal>
         <div className="grid grid-cols-2 gap-x-4 gap-y-12 lg:grid-cols-4 lg:gap-x-6">
           {products.map((p, i) => (

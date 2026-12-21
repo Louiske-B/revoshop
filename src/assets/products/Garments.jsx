@@ -413,9 +413,37 @@ function Tracksuit({ c, id, view }) {
   )
 }
 
+/* ---------- SWEATPANTS ---------- */
+function Sweatpants({ c, id, view }) {
+  const front = view === 'front'
+  const body = 'M184 100 L416 100 L436 270 L452 690 L330 690 L306 340 L294 340 L270 690 L148 690 L164 270 Z'
+  return (
+    <g>
+      <Piece d={body} fill={c.fill} id={id} edge={c.edge} />
+      <path d="M184 100 L416 100 L418 140 L182 140 Z" fill={c.rib} stroke={c.edge} strokeWidth="1" />
+      <path d="M150 662 L270 662 L270 690 L148 690 Z" fill={c.rib} stroke={c.edge} strokeWidth="1.2" />
+      <path d="M330 662 L450 662 L452 690 L330 690 Z" fill={c.rib} stroke={c.edge} strokeWidth="1.2" />
+      {front ? (
+        <>
+          <path d="M300 140 L300 260" {...seamProps(c)} />
+          <path d="M284 138 Q280 200 266 252 M316 138 Q320 200 334 252" fill="none" stroke={SILVER} strokeWidth="3" strokeLinecap="round" />
+          <path d="M190 150 Q226 190 220 250" {...seamProps(c)} />
+          <path d="M410 150 Q374 190 380 250" {...seamProps(c)} />
+          <Logo x={226} y={176} w={34} size={8} ink={c.ink} opacity=".9" />
+        </>
+      ) : (
+        <>
+          <path d="M300 140 L300 340" {...seamProps(c)} />
+          <path d="M210 230 H286 M314 230 H390" {...seamProps(c, true)} />
+        </>
+      )}
+    </g>
+  )
+}
+
 const BoxyTee = (p) => <Tee {...p} boxy />
 const WashedHoodie = (p) => <Hoodie {...p} washed />
-const MAP = { tees: Tee, 'tee-boxy': BoxyTee, hoodies: Hoodie, 'hoodie-washed': WashedHoodie, zip: ZipHoodie, bottoms: Cargo, tracksuit: Tracksuit }
+const MAP = { tees: Tee, 'tee-boxy': BoxyTee, hoodies: Hoodie, 'hoodie-washed': WashedHoodie, zip: ZipHoodie, bottoms: Cargo, tracksuit: Tracksuit, sweatpants: Sweatpants }
 
 /**
  * Full studio render of a garment. `type` is one of tees | hoodies | zip | bottoms.

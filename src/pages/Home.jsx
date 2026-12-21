@@ -51,6 +51,7 @@ function Hero() {
         </motion.div>
 
         <motion.div style={{ y: scrollY }} className="relative order-1 mx-auto w-full max-w-[26rem] lg:order-2 lg:max-w-[40rem]">
+          <div className="absolute inset-[-6%] -z-10 rounded-[50%] bg-black blur-2xl" aria-hidden="true" />
           <motion.div style={{ x: sx, y: sy }}>
             <div className="animate-float">
               <div className="aspect-[4/5] w-full [mask-image:radial-gradient(ellipse_at_center,#000_55%,transparent_78%)]">
@@ -82,7 +83,7 @@ function DropFeature() {
             <span className="text-revo-silver">001</span>
           </h2>
           <p className="mt-8 max-w-md leading-relaxed text-white/65">
-            Four pieces. One direction. Heavyweight cotton, vintage washes and sharp nylon lines — built for people who move differently.
+            Seven pieces. One direction. Heavyweight cotton, vintage washes and sharp nylon lines — built for people who move differently.
             The Tracksuit leads the collection.
           </p>
           <p className="mt-6 text-sm text-white/80">

@@ -40,7 +40,7 @@ export default function About() {
         </Reveal>
         <Reveal className="md:col-span-5">
           <p className="text-lg leading-relaxed text-white/70 md:text-2xl md:leading-snug">
-            The first chapter: a Tracksuit in black nylon, a washed Oversized Hoodie, and two heavyweight Tees. Four pieces that set the tone.
+            The first chapter: a black nylon Tracksuit, hoodies, heavyweight tees and technical bottoms. Seven pieces that set the tone.
           </p>
           <div className="mt-10"><Button to="/new-drops">Discover drop 001 <ArrowRight size={14} /></Button></div>
         </Reveal>

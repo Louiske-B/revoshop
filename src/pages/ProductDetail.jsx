@@ -24,11 +24,12 @@ const TOP_GUIDE = [
   ['XXL', '112–118', '76'],
 ]
 const BOTTOM_GUIDE = [
-  ['28', '71', '104'],
-  ['30', '76', '106'],
-  ['32', '81', '108'],
-  ['34', '86', '110'],
-  ['36', '91', '112'],
+  ['XS', '72', '100'],
+  ['S', '76', '102'],
+  ['M', '80', '104'],
+  ['L', '84', '106'],
+  ['XL', '88', '108'],
+  ['XXL', '92', '110'],
 ]
 
 function SizeGuide({ bottoms }) {
@@ -173,7 +174,7 @@ function Detail({ product }) {
                       </ul>
                     ),
                   },
-                  { title: 'Size Guide', content: <SizeGuide bottoms={false} /> },
+                  { title: 'Size Guide', content: <SizeGuide bottoms={product.category === 'bottoms'} /> },
                 ]}
               />
             </div>
